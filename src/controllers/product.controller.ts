@@ -8,8 +8,13 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
    // /product -> GET, POST, PUT
     const url = req.url
     const method = req.method
+    //get a singel product from a table
+    // const urlParams = url?.split('/');
+    // console.log(url);  /products/1
+    
+    
 
-
+//get all product
     if (url === '/products' && method ==='GET') {
         // const products = [
         //     {
