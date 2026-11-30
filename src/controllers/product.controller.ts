@@ -9,8 +9,11 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
     const url = req.url
     const method = req.method
     //get a singel product from a table
-    // const urlParams = url?.split('/');
-    // console.log(url);  /products/1
+    const urlParams = url?.split('/');
+    const id = urlParams && urlParams[1] === "products" ? Number(urlParams[2]): null;
+    console.log(id);
+    
+    // console.log(urlParams);    //  ['' ,'products',1]
     
     
 
