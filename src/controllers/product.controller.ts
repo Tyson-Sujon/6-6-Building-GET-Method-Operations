@@ -10,13 +10,10 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
     const method = req.method
     //get a singel product from a table
     const urlParams = url?.split('/');
+    // ["", "products", "1"]
     const id = urlParams && urlParams[1] === "products" ? Number(urlParams[2]): null;
     console.log(id);
     
-    // console.log(urlParams);    //  ['' ,'products',1]
-    
-    
-
 //get all product
     if (url === '/products' && method ==='GET') {
         // const products = [
@@ -33,8 +30,15 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
 
         // ];
 
-        const products = productService();
-
+    const products = productService();
+    res.writeHead(200,{"content-type" : "application/json"});
+    res.end(JSON.stringify({
+        message:"product retrive succesfully",
+        data: products,
+   }),
+    );
+  } else if(method === "GET" && id !== null) {    
+    const products = productService();
     res.writeHead(200,{"content-type" : "application/json"});
     res.end(JSON.stringify({
         message:"product retrive succesfully",

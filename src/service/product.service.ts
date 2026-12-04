@@ -1,10 +1,7 @@
 import fs from "fs";
 import path from "node:path";
 
-const filePath = path.join(process.cwd(), "./src/database/db.json"
-);
-
-
+const filePath = path.join(process.cwd(), "./src/database/db.json");
 export const productService = () => {
 // console.log(filePath);
 const result = fs.readFileSync(filePath, 'utf-8')
