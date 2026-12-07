@@ -2,6 +2,7 @@
 
 import { IncomingMessage, ServerResponse } from 'http';
 import { productService } from '../service/product.service';
+import type { Iproduct } from '../types/product';
 
 const productController = (req:IncomingMessage,res:ServerResponse)=>{
  
@@ -38,7 +39,11 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
    }),
     );
   } else if(method === "GET" && id !== null) {    
-    const products = productService();
+    const products = productService(); // [{},{},{}]
+    const product = products.find((p: Iproduct ) => p.id === id)
+
+
+
     res.writeHead(200,{"content-type" : "application/json"});
     res.end(JSON.stringify({
         message:"product retrive succesfully",
