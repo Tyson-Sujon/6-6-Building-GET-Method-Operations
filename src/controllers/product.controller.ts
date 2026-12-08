@@ -41,13 +41,10 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
   } else if(method === "GET" && id !== null) {    
     const products = productService(); // [{},{},{}]
     const product = products.find((p: Iproduct ) => p.id === id)
-
-
-
     res.writeHead(200,{"content-type" : "application/json"});
     res.end(JSON.stringify({
         message:"product retrive succesfully",
-        data: products,
+        data: product,
    }),
     );
   }
